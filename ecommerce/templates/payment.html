@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+{% if payment %}
+<form action="{% url 'cart:payment_success' %}" method="POST">
+    <script src="https://checkout.razorpay.com/v1/checkout.js" data-key="rzp_test_Rn8527ex2W7BvW"
+        data-amount="{{payment.amount}}" data-currency="INR" data-order_id="{{payment.id}}"
+        data-buttontext="Pay with Razorpay" data-name="Fast Pay" data-description="Order Payment"
+        data-image="https://example.com/your_logo.jpg" data-prefill.name="{{user.username}}"
+        data-prefill.email="{{user.email}}" data-theme.color="#6B8E23"></script>
+    <input type="hidden" custom="Hidden Element" name="hidden" />
+</form>
+{% else %}
+<h1 class="text-center text-success my-5">Order Placed Successfully</h1>
+{% endif %}
+{% endblock %}

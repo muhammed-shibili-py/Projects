@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+
+<div class="about-box-main">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-6">
+                <div class="banner-frame"> <img class="img-fluid" src="{{ product.image.url }}" alt="" style="height:450px;width:450px;" />
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <h2 class="noo-sh-title-top">{{product.name}}</h2>
+                <p>{{product.description}}</p>
+                <h2 class="text-danger">{{product.price}}</h2>
+                {% if user.is_superuser   %}
+                <a class="btn hvr-hover" href="{% url 'shop:add_stock' product.id %}">Add Stock</a>
+                {% else %}
+                      {% if product.stock > 0 %}
+                           <a class="btn hvr-hover" href="{% url 'cart:add_to_cart' product.id %}">Add To Cart</a>
+                      {% else %}
+                            <h3 class=" btn-danger text-center my-2">Out Of Stock</h3>
+                {% endif %}
+                {% endif %}
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+{% endblock %}

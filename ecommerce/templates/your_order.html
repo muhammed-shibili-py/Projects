@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+
+{% for i in order %}
+   {{ i.order_id }}
+   {{ i.ordered_date }}
+   {{ i.amount }}
+   {{ i.delivery_status }}
+
+   {% for j in i.products.all %}
+      {{ j.product.name }}
+      {{ j.product.price }}
+      {{ j.quantity }}
+   {% endfor %}
+
+{% endfor %}
+
+{% endblock %}
